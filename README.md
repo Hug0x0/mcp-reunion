@@ -144,6 +144,10 @@ MCP_REUNION_TELEMETRY=local npx -y mcp-reunion
 
 This writes JSONL records to `.mcp-reunion-telemetry.jsonl` by default. Override the path with `MCP_REUNION_TELEMETRY_PATH`.
 
+## See also
+
+- [ent1-mcp](https://github.com/edouard-claude/ent1-mcp): MCP server for ENT ONE, the school digital workspace of the Réunion academy (messaging with teachers, liaison book, homework). Community project, not affiliated with mcp-reunion.
+
 ## License
 
 MIT — adapted from [lacausecrypto/mcp-new-caledonia](https://github.com/lacausecrypto/mcp-new-caledonia).
