@@ -17,9 +17,10 @@ describe('quote / escapeOdSqlString', () => {
     expect(quote('hello')).toBe("'hello'");
   });
 
-  it("doubles embedded single quotes to prevent ODSQL injection", () => {
-    expect(quote("L'Hermitage")).toBe("'L''Hermitage'");
-    expect(escapeOdSqlString("it's 'mine'")).toBe("it''s ''mine''");
+  it("escapes quotes and backslashes to prevent ODSQL injection", () => {
+    expect(quote("L'Hermitage")).toBe("'L\\'Hermitage'");
+    expect(escapeOdSqlString("it's 'mine'")).toBe("it\\'s \\'mine\\'");
+    expect(quote("a\\' OR 1=1")).toBe("'a\\\\\\' OR 1=1'");
   });
 });
 

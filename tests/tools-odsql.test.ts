@@ -109,13 +109,13 @@ describe('tool → ODSQL snapshot', () => {
   });
 
   describe('escaping', () => {
-    it("doubles embedded single quotes so commune names like L'Étang-Salé don't break ODSQL", async () => {
+    it("escapes single quotes so commune names like L'Étang-Salé don't break ODSQL", async () => {
       await invoke(server, 'reunion_search_road_accidents', {
         commune: "L'Étang-Salé",
         limit: 1,
       });
       const [, params] = spy.mock.calls[0];
-      expect(params?.where).toContain("L''Étang-Salé");
+      expect(params?.where).toContain("L\\'Étang-Salé");
     });
   });
 });
