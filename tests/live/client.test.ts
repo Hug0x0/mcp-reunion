@@ -3,6 +3,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { ReunionClient } from '../../src/client.js';
+import { quote } from '../../src/utils/helpers.js';
 
 vi.setConfig({ testTimeout: 30000 });
 
@@ -58,5 +59,10 @@ describe('ReunionClient', () => {
     });
     expect(data.results.length).toBeGreaterThan(0);
     expect(data.results[0]).toHaveProperty('last_observation');
+  });
+
+  it('accepts apostrophes in a filter', async () => {
+    const data = await client.getRecords('communes-millesime-france', { where: `com_name LIKE ${quote("L'Étang-Salé")}`, limit: 1 });
+    expect(data.total_count).toBeGreaterThanOrEqual(0);
   });
 });

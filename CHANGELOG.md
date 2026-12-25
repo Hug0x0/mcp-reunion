@@ -4,6 +4,11 @@ All notable changes to `mcp-reunion` are documented here. The format follows [Ke
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-25
+
+### Fixed
+- Searches containing an apostrophe (for example "L'Étang-Salé") no longer fail.
+
 ## [1.5.1] - 2026-12-25
 
 ### Fixed

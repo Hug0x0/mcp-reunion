@@ -54,7 +54,7 @@ export function buildWhere(
  * Escape a string literal for ODSQL
  */
 export function escapeOdSqlString(value: string): string {
-  return value.replace(/'/g, "''");
+  return value.replace(/[\\']/g, '\\$&');
 }
 
 /**
