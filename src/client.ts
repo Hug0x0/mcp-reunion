@@ -71,6 +71,7 @@ export class ReunionClient {
 
   /**
    * Fetch aggregated data from a dataset
+   * (Explore v2.1 removed /aggregates; /records accepts group_by instead.)
    */
   async getAggregates<T extends RecordObject = RecordObject>(
     datasetId: string,
@@ -88,7 +89,7 @@ export class ReunionClient {
     if (options.orderBy) params.order_by = options.orderBy;
     if (options.limit !== undefined) params.limit = options.limit;
 
-    const url = this.buildUrl(`/catalog/datasets/${datasetId}/aggregates`, params);
+    const url = this.buildUrl(`/catalog/datasets/${datasetId}/records`, params);
     return this.fetchJson<ODSResponse<T>>(url);
   }
 

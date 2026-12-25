@@ -46,4 +46,11 @@ describe('ReunionClient in-memory cache', () => {
     await client.getRecords('iris-millesime-france', { limit: 5 });
     expect(fetchSpy).toHaveBeenCalledTimes(2);
   });
+
+  it('aggregates through /records, since /aggregates was removed upstream', async () => {
+    await client.getAggregates('some-dataset', 'nom, count(*) as n', { groupBy: 'nom' });
+    const url = new URL(String(fetchSpy.mock.calls[0][0]));
+    expect(url.pathname).toMatch(/some-dataset\/records$/);
+    expect(url.searchParams.get('group_by')).toBe('nom');
+  });
 });
