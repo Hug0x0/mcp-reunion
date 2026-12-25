@@ -4,6 +4,11 @@ All notable changes to `mcp-reunion` are documented here. The format follows [Ke
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-25
+
+### Fixed
+- `reunion_list_weather_stations` no longer calls an endpoint removed by the provider.
+
 ## [1.5.0] - 2026-12-24
 
 ### Added

@@ -48,4 +48,15 @@ describe('ReunionClient', () => {
       expect(row.tmja).toBeGreaterThan(10000);
     });
   });
+
+  it('groups records to list weather stations', async () => {
+    const data = await client.getAggregates('donnees-synop-essentielles-ommpublic', 'nom, numer_sta, max(date) as last_observation', {
+      where: "nom_reg = 'La Réunion'",
+      groupBy: 'nom, numer_sta',
+      orderBy: 'last_observation DESC',
+      limit: 50,
+    });
+    expect(data.results.length).toBeGreaterThan(0);
+    expect(data.results[0]).toHaveProperty('last_observation');
+  });
 });
