@@ -1,7 +1,10 @@
-// tests/client.test.ts
+// tests/live/client.test.ts
+// Calls data.regionreunion.com: run with `npm run test:live`, not with `npm test`.
 
-import { describe, it, expect } from 'vitest';
-import { ReunionClient } from '../src/client.js';
+import { describe, it, expect, vi } from 'vitest';
+import { ReunionClient } from '../../src/client.js';
+
+vi.setConfig({ testTimeout: 30000 });
 
 const client = new ReunionClient();
 

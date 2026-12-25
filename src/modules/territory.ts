@@ -9,7 +9,6 @@ import { buildWhere, errorResult, jsonResult, pickNumber, pickString, quote } fr
 const DATASET_DVF = 'demande-de-valeurs-foncierespublic';
 const DATASET_POPULATION = 'population-francaise-communespublic';
 const DATASET_POSTAL = 'laposte_hexasmaldatanova';
-const DATASET_LAND_POTENTIAL = 'potentiel-foncier';
 const DATASET_RESIDENTIAL_PERMITS = 'liste-des-permis-de-construire-et-autres-autorisations-d-urbanisme-a-la-reunion';
 
 export function registerTerritoryTools(server: McpServer): void {
@@ -133,47 +132,6 @@ export function registerTerritoryTools(server: McpServer): void {
         });
       } catch (error) {
         return errorResult(error instanceof Error ? error.message : 'Failed to look up postal codes');
-      }
-    }
-  );
-
-  server.tool(
-    'reunion_list_land_potential',
-    'List "potentiel foncier" parcels in La Réunion — identified land reserves with potential for urbanization or development under current planning documents. Each row is one cadastral parcel with measured area, location attributes, and PLU zone. Returns RP number, area in m², INSEE, quartier, ZPU code, espacesar, label, cadastral section, parcelle, particulars. Sorted by area descending. Useful for SCOT / PLU work, real-estate development scouting, urban-strategy planning.',
-    {
-      insee: z.string().optional().describe('Exact INSEE commune code (5 digits)'),
-      quartier: z.string().optional().describe('Quartier name prefix match'),
-      zpu: z.string().optional().describe('ZPU (Zone du Plan d\'Urbanisme) prefix match. Examples: "U", "AU", "A", "N"'),
-      limit: z.number().int().min(1).max(200).default(50).describe('Max parcels to return (1-200, default 50)'),
-    },
-    async ({ insee, quartier, zpu, limit }) => {
-      try {
-        const data = await client.getRecords<RecordObject>(DATASET_LAND_POTENTIAL, {
-          where: buildWhere([
-            insee ? `insee = ${quote(insee)}` : undefined,
-            quartier ? `quartier LIKE ${quote(`${quartier}%`)}` : undefined,
-            zpu ? `zpu LIKE ${quote(`${zpu}%`)}` : undefined,
-          ]),
-          order_by: 'surf_rp DESC',
-          limit,
-        });
-        return jsonResult({
-          total_parcels: data.total_count,
-          parcels: data.results.map((row) => ({
-            rp_number: pickString(row, ['num_rp']),
-            area_m2: pickNumber(row, ['surf_rp']),
-            insee: pickString(row, ['insee']),
-            quartier: pickString(row, ['quartier']),
-            zpu: pickString(row, ['zpu']),
-            espacesar: pickString(row, ['espacesar']),
-            label: pickString(row, ['libelle']),
-            section: pickString(row, ['section']),
-            parcelle: pickString(row, ['parcelle']),
-            particular: pickString(row, ['particular']),
-          })),
-        });
-      } catch (error) {
-        return errorResult(error instanceof Error ? error.message : 'Failed to list land potential');
       }
     }
   );

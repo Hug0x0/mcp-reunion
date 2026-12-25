@@ -1,6 +1,6 @@
 {
   "name": "mcp-reunion",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "mcpName": "io.github.Hug0x0/mcp-reunion",
   "description": "MCP server for Réunion open data (data.regionreunion.com)",
   "homepage": "https://github.com/Hug0x0/mcp-reunion",
@@ -27,7 +27,8 @@
     "postbuild": "chmod +x dist/index.js",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
-    "test": "vitest run",
+    "test": "vitest run --exclude 'tests/live/**'",
+    "test:live": "vitest run tests/live",
     "test:smoke": "node scripts/smoke-test.mjs",
     "check:schema": "node scripts/check-schema.mjs",
     "docs:coverage": "node scripts/generate-coverage.mjs",

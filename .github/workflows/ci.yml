@@ -62,3 +62,6 @@ jobs:
 
       - name: Smoke test
         run: npm run test:smoke
+
+      - name: Live client tests
+        run: npm run test:live

@@ -4,10 +4,25 @@ All notable changes to `mcp-reunion` are documented here. The format follows [Ke
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-24
+
 ### Added
+- Nine tools: `reunion_find_relevant_tools`, `reunion_nearby_schools`, `reunion_nearby_car_jaune_stops`, `reunion_nearby_museums`, `reunion_public_services_profile`, `reunion_tourism_dashboard`, `reunion_get_car_jaune_planning_context`, `reunion_list_unesco_perimeters`, and `reunion_list_unesco_value_contributions`. With one removal, the server now has 107 tools.
+- MCP reference resources, structured tool results, and opt-in local telemetry that sends nothing to a remote service.
 - Glama integration: Dockerfile, `glama.json`, score badge in README — server is claimable and buildable on glama.ai.
 - Enriched descriptions across all 96 tools in 21 modules: data sources, return-shape hints, cross-references to related tools, and `.describe()` on every parameter with concrete examples (boosts Glama tool-quality score).
 - `CHANGELOG.md` and Dependabot config for npm and GitHub Actions.
+
+### Changed
+- The server and its requests now report the package version.
+- `npm test` runs offline; tests that call the data portal moved to `npm run test:live`.
+
+### Fixed
+- Retired culture datasets are read from data.gouv.fr, and the BAN address mapping follows the current schema.
+- Known vulnerabilities in transitive dependencies.
+
+### Removed
+- `reunion_list_land_potential`: the portal withdrew the `potentiel-foncier` dataset and has no equivalent.
 
 ## [1.4.0] - 2026-04-27
 

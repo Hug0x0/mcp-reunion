@@ -8,6 +8,7 @@ import {
   RecordObject,
 } from './types.js';
 import { quote, normalizeText } from './utils/helpers.js';
+import { VERSION } from './version.js';
 
 // Datasets that are stable registries (INSEE millésimé layers, national nomenclatures).
 // They update at most once a year, so caching their responses per-session avoids
@@ -211,7 +212,7 @@ export class ReunionClient {
         method: 'GET',
         headers: {
           Accept: 'application/json',
-          'User-Agent': 'mcp-reunion/1.0',
+          'User-Agent': `mcp-reunion/${VERSION}`,
         },
         signal: controller.signal,
       });

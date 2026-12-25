@@ -41,7 +41,6 @@ const TESTS = [
   { pr: 23, tool: 'search_real_estate_transactions (filtered)', dataset: 'demande-de-valeurs-foncierespublic', params: { where: "datemut >= date'2022-01-01' AND datemut < date'2023-01-01' AND valeurfonc >= 100000", limit: 1 } },
   { pr: 23, tool: 'get_commune_population', dataset: 'population-francaise-communespublic', params: { order_by: 'annee_recensement DESC, population_totale DESC', limit: 1 } },
   { pr: 23, tool: 'lookup_postal_codes', dataset: 'laposte_hexasmaldatanova', params: { limit: 1 } },
-  { pr: 23, tool: 'list_land_potential', dataset: 'potentiel-foncier', params: { order_by: 'surf_rp DESC', limit: 1 } },
   { pr: 23, tool: 'search_residential_permits', dataset: 'liste-des-permis-de-construire-et-autres-autorisations-d-urbanisme-a-la-reunion', params: { order_by: 'date_reelle_autorisation DESC', limit: 1 } },
 
   // --- #24 Education (new tools only)
