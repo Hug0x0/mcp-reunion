@@ -6,6 +6,8 @@
 // Query syntax: `?<Column>__<op>=<value>` where op ∈ {exact, contains, gt, ...}.
 // Column names containing spaces/accents must be URL-encoded.
 
+import { VERSION } from '../version.js';
+
 const BASE = 'https://tabular-api.data.gouv.fr/api';
 
 export interface TabularResponse<T = Record<string, unknown>> {
@@ -56,7 +58,7 @@ export class DataGouvTabularClient {
       const response = await fetch(url.toString(), {
         headers: {
           Accept: 'application/json',
-          'User-Agent': 'mcp-reunion/1.2',
+          'User-Agent': `mcp-reunion/${VERSION}`,
         },
         signal: controller.signal,
       });

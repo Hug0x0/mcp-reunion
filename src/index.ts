@@ -6,6 +6,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { registerAllTools, TOOL_COUNT } from './modules/index.js';
 import { registerResources } from './resources.js';
 import { installLocalTelemetry } from './telemetry.js';
+import { VERSION } from './version.js';
 
 /**
  * MCP Server for Réunion Open Data (data.regionreunion.com).
@@ -18,7 +19,7 @@ import { installLocalTelemetry } from './telemetry.js';
 async function main(): Promise<void> {
   const server = new McpServer({
     name: 'mcp-reunion',
-    version: '1.0.0',
+    version: VERSION,
   });
 
   installLocalTelemetry(server);

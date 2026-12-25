@@ -9,6 +9,7 @@ const OUT_FILE = path.join(ROOT, 'COVERAGE.md');
 
 const SOURCE_LABELS = new Map([
   ['catalog', 'data.regionreunion.com catalog'],
+  ['culture', 'data.regionreunion.com and tabular-api.data.gouv.fr'],
   ['national-elections', 'tabular-api.data.gouv.fr'],
 ]);
 
@@ -22,7 +23,7 @@ function titleCaseModule(fileName) {
 
 function extractStringConstants(source) {
   const constants = new Map();
-  const pattern = /const\s+(DATASET_[A-Z0-9_]+)\s*=\s*'([^']+)'/g;
+  const pattern = /const\s+((?:DATASET|RESOURCE)_[A-Z0-9_]+)\s*=\s*'([^']+)'/g;
   for (const match of source.matchAll(pattern)) {
     constants.set(match[1], match[2]);
   }

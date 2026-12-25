@@ -7,7 +7,7 @@ MCP server for [La Réunion](https://data.regionreunion.com/) public open data, 
 
 ## What it covers
 
-Primary source: the OpenDataSoft Explore v2.1 API at `data.regionreunion.com`. A small **National elections** module also queries `tabular-api.data.gouv.fr` for the 2024 anticipated legislative + European results that the regional portal doesn't carry. Currently **108 tools** across 26 modules. A **catalog** module lets the client reach any of the ~270 datasets at `data.regionreunion.com` that aren't wired to a dedicated tool yet.
+Primary source: the OpenDataSoft Explore v2.1 API at `data.regionreunion.com`. A small **National elections** module also queries `tabular-api.data.gouv.fr` for the 2024 anticipated legislative + European results that the regional portal doesn't carry. Currently **107 tools** across 26 modules. A **catalog** module lets the client reach any of the ~270 datasets at `data.regionreunion.com` that aren't wired to a dedicated tool yet.
 
 ## Modules
 
@@ -31,7 +31,7 @@ Primary source: the OpenDataSoft Explore v2.1 API at `data.regionreunion.com`. A
 - **Router** — `reunion_find_relevant_tools`, a deterministic helper that maps natural-language questions to likely tools, datasets, and query flows.
 - **Social** — CAF beneficiaries and prestation amounts, childcare facilities (Saint-Denis + Possession).
 - **Telecom** (`sites-mobiles-5g-a-la-reunion`, `arcep_regions`) — 5G cell sites per operator and FttH deployment coverage.
-- **Territory** — DVF real-estate transactions, INSEE commune population, La Poste postal codes, `potentiel foncier` land reserves, Sitadel residential construction permits.
+- **Territory** — DVF real-estate transactions, INSEE commune population, La Poste postal codes, Sitadel residential construction permits.
 - **Tourism** — family trails, canyoning routes, SIT Soubik landmarks & cultural POIs, hiking circuits, coastal trail, pools, monthly tourism frequentation since 2017.
 - **Transport** — TMJA road traffic, functional road classification, Car Jaune GTFS stops/routes and planning context, regional cycle network, road accidents (2016-2019), vehicle technical-inspection prices, daily flow & speed limits on national roads.
 - **Urbanism** (`base-permanente-des-plu-de-la-reunion`, `liste-des-permis-de-constuire-…`) — PLU zoning and non-residential building permits (Sitadel).
@@ -70,6 +70,14 @@ Net effect: the agent can answer questions backed by any of the ~270 datasets wi
 
 ## Install
 
+Requires Node.js 20+. No API key is needed.
+
+```bash
+claude mcp add reunion -- npx -y mcp-reunion
+```
+
+From source:
+
 ```bash
 npm install
 npm run build
@@ -84,7 +92,7 @@ npm run dev
   "mcpServers": {
     "reunion": {
       "command": "npx",
-      "args": ["mcp-reunion"]
+      "args": ["-y", "mcp-reunion"]
     }
   }
 }
@@ -129,6 +137,7 @@ Each module lives in `src/modules/` and wires an OpenDataSoft dataset to one or 
 
 ## Maintenance checks
 
+- `npm test` runs offline. `npm run test:live` calls `data.regionreunion.com` and fails when the portal is down.
 - `npm run check:schema` verifies high-value upstream dataset fields listed in [`schema-expectations.json`](schema-expectations.json).
 - `npm run docs:coverage` regenerates [`COVERAGE.md`](COVERAGE.md).
 - Output conventions are documented in [`docs/output-contracts.md`](docs/output-contracts.md).

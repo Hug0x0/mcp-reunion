@@ -21,3 +21,5 @@ Workflow behavior:
 
 The tag push triggers the MCP Registry publishing workflow.
 
+Without `NPM_TOKEN`, publish manually: update the version in `package.json` and `server.json` (a test checks that they match), merge, run `npm publish`, wait until the version is visible on npm, then create the `vX.Y.Z` GitHub release. Its tag starts the registry workflow.
+
